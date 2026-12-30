@@ -53,7 +53,7 @@ jobs:
         id: stratagus
         shell: bash
         run: |
-          engine=https://github.com/Wargus/stratagus
+          engine=https://github.com/syb1v/stratagus
           name=${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             candidate=refs/tags/$name
@@ -78,7 +78,7 @@ jobs:
         uses: actions/checkout@v7
         if: inputs.game_id != 'stratagus'
         with:
-          repository: Wargus/stratagus
+          repository: syb1v/stratagus
           ref: ${{ steps.stratagus.outputs.ref }}
           submodules: recursive
           path: stratagus
