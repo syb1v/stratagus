@@ -431,25 +431,8 @@ void InitVideoSdl()
 		exit(1);
 	}
 	SDL_SetHint(SDL_HINT_RENDER_DRIVER, "opengl");
-	// Choose scaling quality for the logical-resolution frame: pixel-crisp for
-	// integer scales, smooth filtering for fractional ones (or as requested).
-	{
-		bool linear = false;
-		if (Video.ScaleQuality == "linear") {
-			linear = true;
-		} else if (Video.ScaleQuality == "nearest") {
-			linear = false;
-		} else {
-			int ww = Video.WindowWidth;
-			int wh = Video.WindowHeight;
-			SDL_GetWindowSize(TheWindow, &ww, &wh);
-			const double sx = Video.Width > 0 ? static_cast<double>(ww) / Video.Width : 1.0;
-			const double sy = (Video.Height > 0 && Video.VerticalPixelSize > 0.0)
-				? static_cast<double>(wh) / (Video.Height * Video.VerticalPixelSize) : 1.0;
-			linear = std::fabs(sx - std::round(sx)) > 0.01 || std::fabs(sy - std::round(sy)) > 0.01;
-		}
-		SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, linear ? "1" : "0");
-	}
+	// Use the selected scaling quality; nearest is the default.
+	SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, Video.ScaleQuality == "linear" ? "1" : "0");
 	int rendererFlags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE;
 	if (!Parameters::Instance.benchmark) {
 		rendererFlags |= SDL_RENDERER_PRESENTVSYNC;

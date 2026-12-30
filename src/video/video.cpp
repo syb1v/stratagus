@@ -352,7 +352,7 @@ static int CclSetVideoScaleQuality(lua_State *l)
 {
 	LuaCheckArgs(l, 1);
 	const std::string_view mode = LuaToString(l, 1);
-	if (mode == "auto" || mode == "nearest" || mode == "linear") {
+	if (mode == "nearest" || mode == "linear") {
 		Video.ScaleQuality = std::string(mode);
 		lua_pushboolean(l, 1);
 	} else {

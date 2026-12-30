@@ -360,7 +360,7 @@ public:
 	int WindowWidth = 0;
 	int WindowHeight = 0;
 	double VerticalPixelSize = 1.;
-	std::string ScaleQuality = "auto"; /// "auto", "nearest" or "linear"
+	std::string ScaleQuality = "nearest"; /// "nearest" or "linear"
 	sdl2::CursorPtr blankCursor;
 	int Depth = 0;
 	bool FullScreen = false;
