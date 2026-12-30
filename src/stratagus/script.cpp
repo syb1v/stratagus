@@ -1964,24 +1964,6 @@ static int CclDebugPrint(lua_State *l)
 	return 0;
 }
 
-#ifdef WIN32
-/**
- * Remove one pair of enclosing quotes from an argument.
- *
- * The Wargus launcher passes its argv with embedded quotes
- * (e.g. -d "\"C:\\Games\\Wargus\""). These must not be quoted a second
- * time when restarting, otherwise the new process receives invalid
- * arguments and exits with an error.
- */
-static std::string UnquoteArgument(std::string arg)
-{
-	if (arg.size() >= 2 && arg.front() == '"' && arg.back() == '"') {
-		return arg.substr(1, arg.size() - 2);
-	}
-	return arg;
-}
-#endif
-
 /**
  * Restart the entire game. This function only returns when an error happens.
  */
@@ -1991,13 +1973,13 @@ static int CclRestartStratagus(lua_State *l)
 	const fs::path executable_path = GetExecutablePath();
 	const bool insertRestartArgument = !ranges::contains(OriginalArgv, "-r");
 #ifdef WIN32
-	// Build clean wide arguments: ignore OriginalArgv[0] (it may contain
-	// literal quotes when launched through wargus.exe) and strip stray
-	// quotes from the launcher's arguments.
+	// Build wide arguments from the already parsed OriginalArgv.
+	// Use the executable path as argv[0] instead of relying on how the
+	// previous process was launched.
 	std::vector<std::wstring> args;
 	args.push_back(executable_path.wstring());
 	for (std::size_t i = 1; i < OriginalArgv.size(); ++i) {
-		const std::string arg = UnquoteArgument(OriginalArgv[i]);
+		const std::string &arg = OriginalArgv[i];
 		const int len = MultiByteToWideChar(CP_ACP, 0, arg.c_str(), static_cast<int>(arg.size()), nullptr, 0);
 		std::wstring wide(len, L'\0');
 		if (len > 0) {
